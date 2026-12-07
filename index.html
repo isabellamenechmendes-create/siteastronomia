@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Céu Profundo — Guia de Observação Astronômica</title>
+  <style>
+    :root {
+      --bg-night: #070b14;
+      --bg-surface: #0e1628;
+      --bg-card: #131e36;
+      --text-main: #eef2ff;
+      --text-muted: #9aa7c7;
+      --accent: #7dd3fc;
+      --accent-warm: #fbbf24;
+      --border: rgba(148, 163, 184, 0.16);
+      --radius: 16px;
+      --max-w: 1100px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-night);
+      color: var(--text-main);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(1px 1px at 28% 72%, rgba(255, 255, 255, 0.55), transparent),
+        radial-gradient(2px 2px at 46% 24%, rgba(125, 211, 252, 0.8), transparent),
+        radial-gradient(1.2px 1.2px at 67% 14%, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1px 1px at 81% 48%, rgba(255, 255, 255, 0.5), transparent),
+        radial-gradient(1.8px 1.8px at 90% 82%, rgba(251, 191, 36, 0.7), transparent),
+        radial-gradient(1px 1px at 54% 88%, rgba(255, 255, 255, 0.45), transparent),
+        radial-gradient(ellipse at top, #101d3b 0%, var(--bg-night) 65%);
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Cabeçalho */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 1.05rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-warm);
+      box-shadow: 0 0 12px var(--accent-warm);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 0 4rem;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(125, 211, 252, 0.1);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      max-width: 18ch;
+      margin: 0 auto 1.25rem;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 58ch;
+      margin: 0 auto 2rem;
+      font-size: 1.05rem;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #05101d;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #bae6fd;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    /* Seções */
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-head {
+      margin-bottom: 2rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      max-width: 60ch;
+    }
+
+    /* Cards de alvos */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(125, 211, 252, 0.4);
+    }
+
+    .tag {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-warm);
+      background: rgba(251, 191, 36, 0.12);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.9rem;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .meta {
+      font-size: 0.82rem;
+      color: var(--accent);
+      border-top: 1px solid var(--border);
+      padding-top: 0.85rem;
+    }
+
+    /* Filtro de experiência sem JS usando radio inputs */
+    .level-tabs {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .level-tabs input[type="radio"] {
+      display: none;
+    }
+
+    .tab-labels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-labels label {
+      cursor: pointer;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    #tab-iniciante:checked ~ .tab-labels label[for="tab-iniciante"],
+    #tab-intermediario:checked ~ .tab-labels label[for="tab-intermediario"],
+    #tab-avancado:checked ~ .tab-labels label[for="tab-avancado"] {
+      background: var(--accent);
+      color: #05101d;
+      border-color: var(--accent);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    #tab-iniciante:checked ~ .panels .panel-iniciante,
+    #tab-intermediario:checked ~ .panels .panel-intermediario,
+    #tab-avancado:checked ~ .panels .panel-avancado {
+      display: block;
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .checklist li {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 0.9rem 1.1rem;
+      border-radius: 10px;
+      color: var(--text-muted);
+    }
+
+    .checklist strong {
+      color: var(--text-main);
+    }
+
+    /* Escala Bortle */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 0.95rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-surface);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td:first-child {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.2rem 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: 0.9rem;
+        font-size: 0.84rem;
+      }
+      .hero {
+        padding: 3.5rem 0 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>CÉU PROFUNDO</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#alvos">Alvos</a></li>
+          <li><a href="#equipamento">Equipamento</a></li>
+          <li><a href="#bortle">Escala Bortle</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Astronomia Observacional • Sem JavaScript</span>
+        <h1>Onde a noite ainda guarda <span>estrelas</span></h1>
+        <p>
+          Um guia direto para planejar noites de observação sob céus limpos: o que procurar a olho nu ou com binóculos, como preparar o kit e como avaliar a poluição luminosa.
+        </p>
+        <div class="btn-group">
+          <a href="#alvos" class="btn btn-primary">Explorar alvos do céu</a>
+          <a href="#equipamento" class="btn btn-secondary">Montar meu kit</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="alvos">
+      <div class="container">
+        <div class="section-head">
+          <h2>Alvos clássicos para observar</h2>
+          <p>Você não precisa de um telescópio caro para começar. Estes objetos rendem ótimas experiências com binóculos 10x50 ou céus escuros.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <span class="tag">Aglomerado Aberto</span>
+              <h3>Plêiades (M45)</h3>
+              <p>Um grupo compacto de estrelas jovens e azuladas que parecem uma miniatura brilhante em noites claras.</p>
+            </div>
+            <div class="meta">Melhor com: Binóculos 7x35 ou 10x50</div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag">Nebulosa</span>
+              <h3>Grande Nebulosa de Órion (M42)</h3>
+              <p>Berçário estelar visível como um borrão luminoso logo abaixo das "Três Marias", ganhando detalhes com óptica maior.</p>
+            </div>
+            <div class="meta">Melhor com: Céu escuro + binóculos ou telescópio</div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag">Via Láctea</span>
+              <h3>Núcleo Galáctico</h3>
+              <p>Faixa densa de estrelas, poeira escura e nuvens estelares que se ergue no horizonte quando a lua não atrapalha.</p>
+            </div>
+            <div class="meta">Melhor com: Olho nu longe das cidades</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipamento">
+      <div class="container">
+        <div class="section-head">
+          <h2>Preparação por nível</h2>
+          <p>Selecione seu perfil para ver o que realmente importa antes de sair de casa.</p>
+        </div>
+
+        <div class="level-tabs">
+          <input type="radio" name="nivel" id="tab-iniciante" checked />
+          <input type="radio" name="nivel" id="tab-intermediario" />
+          <input type="radio" name="nivel" id="tab-avancado" />
+
+          <div class="tab-labels">
+            <label for="tab-iniciante">Iniciante</label>
+            <label for="tab-intermediario">Intermediário</label>
+            <label for="tab-avancado">Avançado</label>
+          </div>
+
+          <div class="panels">
+            <div class="tab-panel panel-iniciante">
+              <ul class="checklist">
+                <li><strong>Adaptação ao escuro:</strong> Dê 20 a 30 minutos para seus olhos se acostumarem sem olhar telas brancas.</li>
+                <li><strong>Luz vermelha:</strong> Use lanterna vermelha fraca para não destruir sua visão noturna.</li>
+                <li><strong>Roupas em camadas:</strong> A temperatura cai rápido à noite mesmo após dias quentes.</li>
+              </ul>
+            </div>
+
+            <div class="tab-panel panel-intermediario">
+              <ul class="checklist">
+                <li><strong>Binóculos apoiados:</strong> Use tripé ou encoste os cotovelos para eliminar microtremores.</li>
+                <li><strong>Mapas celestes:</strong> Planeje 3 a 5 alvos principais por saída em vez de vagar sem rumo.</li>
+                <li><strong>Fase lunar:</strong> Reserve objetos de céu profundo para noites de Lua Nova ou crescente fina.</li>
+              </ul>
+            </div>
+
+            <div class="tab-panel panel-avancado">
+              <ul class="checklist">
+                <li><strong>Colimação e equilíbrio:</strong> Confira o alinhamento óptico e a estabilidade da montagem antes do anoitecer.</li>
+                <li><strong>Controle de orvalho:</strong> Proteja objetivas e oculares contra condensação em noites úmidas.</li>
+                <li><strong>Registro de sessão:</strong> Anote transparência atmosférica, seeing e detalhes observados em cada alvo.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bortle">
+      <div class="container">
+        <div class="section-head">
+          <h2>Escala Bortle de céu escuro</h2>
+          <p>Referência rápida para medir o impacto da poluição luminosa no local de observação.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Classe</th>
+                <th>Ambiente típico</th>
+                <th>O que costuma aparecer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Bortle 8–9</td>
+                <td>Centro urbano / metrópole</td>
+                <td>Apenas Lua, planetas brilhantes e estrelas muito fortes.</td>
+              </tr>
+              <tr>
+                <td>Bortle 5–6</td>
+                <td>Subúrbio / periferia</td>
+                <td>Constelações principais visíveis; Via Láctea fraca ou apagada.</td>
+              </tr>
+              <tr>
+                <td>Bortle 3–4</td>
+                <td>Área rural afastada</td>
+                <td>Via Láctea nítida com estrutura e vários objetos Messier.</td>
+              </tr>
+              <tr>
+                <td>Bortle 1–2</td>
+                <td>Céu escuro excepcional</td>
+                <td>Via Láctea projetando sombra sutil e detalhes ricos do céu profundo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Feito com HTML e CSS puros • Projeto de exemplo para o VS Code.
+    </div>
+  </footer>
+</body>
+</html>
